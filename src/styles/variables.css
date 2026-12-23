@@ -1,0 +1,40 @@
+/* Variables globales de diseño. Cambia aquí colores, fuentes y radios para toda la web.
+   REGLA DEL PROYECTO: ningún CSS con `transition` ni `@keyframes`; todo se anima con JS (GSAP / Three.js). */
+:root {
+  /* Fondo */
+  --bg: #050811;
+  --bg-2: #090e1a;
+  --panel: rgba(9, 14, 26, 0.88);
+  --panel-solid: #0b1222;
+
+  /* Luz */
+  --cyan: #00f0ff;
+  --violet: #8b5cf6;
+  --white: #e6f1ff;
+  --silver: #aab7d0;
+  --muted: #7d8aa8;
+  --ok: #22ff9a;
+  --err: #ff5d7a;
+
+  /* Líneas y brillos */
+  --line: rgba(0, 240, 255, 0.28);
+  --line-soft: rgba(170, 183, 208, 0.16);
+  --glow-cyan: 0 0 18px rgba(0, 240, 255, 0.35);
+  --glow-violet: 0 0 18px rgba(139, 92, 246, 0.4);
+
+  /* Forma */
+  --radius: 14px;
+  --radius-sm: 9px;
+  --gutter: 20px;
+
+  /* Tipografía (fuentes del sistema: cero dependencias) */
+  --font: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+
+  /* Capas */
+  --z-scene: 0;
+  --z-hud: 10;
+  --z-panel: 20;
+  --z-contact: 30;
+  --z-preloader: 40;
+}

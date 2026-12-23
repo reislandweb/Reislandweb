@@ -1,0 +1,234 @@
+.hud {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-hud);
+  pointer-events: none; /* el canvas sigue recibiendo clics; solo los hijos interactivos los capturan */
+  padding: var(--gutter);
+}
+.hud button,
+.hud nav,
+.hud a {
+  pointer-events: auto;
+}
+
+/* ── Barra superior ─────────────────────────────────────── */
+.hud__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hud__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.1em;
+  font-size: 1.05rem;
+}
+.hud__brand span {
+  color: var(--cyan);
+}
+.hud__diamond {
+  width: 16px;
+  height: 16px;
+  transform: rotate(45deg);
+  border: 2px solid var(--cyan);
+  background: rgba(139, 92, 246, 0.5);
+  box-shadow: var(--glow-cyan);
+}
+
+/* ── Calle ──────────────────────────────────────────────── */
+.hud__street {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 0 var(--gutter);
+}
+.hud__scrollhint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  text-shadow: 0 2px 12px #000;
+}
+.hud__scrollhint span {
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+.hud__scrollhint small {
+  color: var(--silver);
+}
+.hud__mouse {
+  width: 24px;
+  height: 38px;
+  border: 2px solid var(--cyan);
+  border-radius: 14px;
+  box-shadow: var(--glow-cyan);
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+.hud__mouse i {
+  width: 3px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--cyan);
+}
+.hud__gauge {
+  width: min(360px, 100%);
+}
+.hud__gaugeHead {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--silver);
+}
+.hud__gait--walk {
+  color: var(--cyan);
+}
+.hud__gait--run {
+  color: var(--violet);
+  font-weight: 700;
+}
+.hud__track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(170, 183, 208, 0.2);
+  overflow: hidden;
+}
+.hud__fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  box-shadow: var(--glow-cyan);
+}
+
+/* ── Menú de servicios (núcleo) ─────────────────────────── */
+.hud__menu {
+  position: absolute;
+  left: var(--gutter);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(320px, calc(100vw - 2 * var(--gutter)));
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+}
+.hud__menu h2 {
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hud__menu > p {
+  margin: 2px 0 12px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.hud__menu ul {
+  display: grid;
+  gap: 6px;
+}
+.hud__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  text-align: left;
+  background: rgba(5, 8, 17, 0.55);
+  border: 1px solid var(--line-soft);
+  border-left: 3px solid var(--c);
+  border-radius: var(--radius-sm);
+}
+.hud__item b {
+  font-family: var(--font-mono);
+  color: var(--c);
+}
+.hud__item span {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.hud__item small {
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.hud__item:hover,
+.hud__item.is-hover {
+  background: rgba(0, 240, 255, 0.1);
+  border-color: var(--c);
+}
+
+/* ── Estado (corriendo / volviendo) ─────────────────────── */
+.hud__status {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0 auto; /* centrado sin `transform`, porque GSAP anima el transform de este elemento */
+  width: fit-content;
+  bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  white-space: nowrap;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  font-size: 0.9rem;
+}
+.hud__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+/* ── Móvil ──────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hud {
+    padding: 14px;
+  }
+  .hud__menu {
+    top: auto;
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+    transform: none;
+    width: auto;
+    padding: 12px;
+  }
+  .hud__menu > p {
+    display: none;
+  }
+  .hud__menu ul {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hud__item {
+    padding: 7px 9px;
+    gap: 8px;
+  }
+  .hud__item small {
+    display: none;
+  }
+  .hud__item span {
+    font-size: 0.68rem;
+  }
+}

@@ -1,0 +1,23 @@
+MODELOS .GLB (opcionales)
+=========================
+Coloca aquí tus archivos con EXACTAMENTE estos nombres. Si no existen, la web usa
+automáticamente la versión procedural (el 3D funciona igual).
+
+  personaje.glb  -> personaje de cuerpo entero (humanoide, ~1.8 m, pies en el suelo)
+                    Recomendado: Mixamo (mixamo.com). Descarga el personaje "With Skin" en
+                    formato FBX y conviértelo a GLB (Blender / fbx2gltf), o usa un .glb de
+                    Sketchfab / Poly Pizza (licencia CC-BY / CC0).
+                    Animaciones: si el .glb trae clips cuyo nombre contiene "idle", "walk" y
+                    "run" (Mixamo: "Idle", "Walking", "Running"), se mezclan solos con la
+                    velocidad del scroll (AnimationMixer). Código: src/three/character.js
+
+  nucleo.glb     -> pirámide de cristal + cerebro del centro (sustituye al núcleo procedural)
+                    Ajusta GLB_SCALE y GLB_POSITION en src/three/core.js
+                    Mantén la plataforma circular de unos 21 de radio, centrada en (0,0,0).
+
+  islas.glb      -> un nodo (Object3D/grupo) por isla con estos nombres:
+                    isla_frontend, isla_saas, isla_api, isla_cloud, isla_ecommerce, isla_ai
+                    Cada nodo se centra en su propia isla; el frente de la isla mira a +Z.
+                    Código: src/three/islands.js
+
+Consejos: exporta con compresión Draco/meshopt si pesan mucho, y mantén cada archivo < 5 MB.
